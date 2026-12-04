@@ -1,0 +1,110 @@
+{
+  "commands": [
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "plate_length",
+        "expression": "60 mm"
+      }
+    },
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "plate_width",
+        "expression": "40 mm"
+      }
+    },
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "plate_thickness",
+        "expression": "6 mm"
+      }
+    },
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "hole_d",
+        "expression": "8 mm"
+      }
+    },
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "hole_pitch",
+        "expression": "36 mm"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "XY",
+        "name": "Plate outline"
+      }
+    },
+    {
+      "command": "sketch.rectangle.two_point",
+      "params": {
+        "p0": [
+          "-plate_length / 2",
+          "-plate_width / 2"
+        ],
+        "p1": [
+          "plate_length / 2",
+          "plate_width / 2"
+        ]
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": "plate_thickness",
+        "operation": "new",
+        "body_name": "Drilled plate"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "XY",
+        "name": "Through holes"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          "-hole_pitch / 2",
+          0
+        ],
+        "diameter": "hole_d"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          "hole_pitch / 2",
+          0
+        ],
+        "diameter": "hole_d"
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": "plate_thickness",
+        "operation": "cut",
+        "profiles": "all"
+      }
+    }
+  ]
+}

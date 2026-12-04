@@ -1,0 +1,164 @@
+# SolidCraft & SolidWorks 双引擎能力与验证边界清单
+#
+# 采用五级实证状态严格区分已实测、逻辑/仿真就绪、实验性、待复测与不支持边界。
+
+schema_version: "2.0"
+skill_name: solidcraft-3d
+target_engines:
+  solidcraft: "SolidCraft v0.44.1+"
+  solidworks_com: "Windows x64 SolidWorks 2014 SP0 (COM 22.0.0) / 2026+ COM Bridge"
+  autocad_headless: "Windows AutoCAD 2025 Core Console (accoreconsole.exe)"
+updated: "2026-12-04"
+
+status_levels:
+  PASS: "已在真实目标 CAD 引擎上端到端实测通过，并附带固定对照产物或重开实证"
+  SIMULATION_PASS: "核心逻辑、Schema、容器签名或兼容性分支已完成仿真/样本桩测试，待目标本机真机复验"
+  EXPERIMENTAL: "已知在保存关闭重开或特定环境下存在退化/丢失风险，不计入核心通过门禁"
+  NOT_VERIFIED: "尚未在对应宿主版本或真实零件上完成真机重开验收，生产使用前须先过门禁"
+  NOT_SUPPORTED: "明确超出本 Skill 能力范围，禁止越界承接或编造输出"
+
+runtime_requirements:
+  reference_only: "仅阅读 SKILL.md、capabilities.yaml 与 references/*.md；零外部依赖"
+  local_scripts: "Node.js 20+（零第三方 npm 依赖，驱动 preflight/install/verify-part/job-checkpoint）"
+  solidcraft_cli: "本机可用的 solidcraft-cli（v0.44.1+）或已连接的 SolidCraft MCP"
+  solidworks_com_host: "Windows x64 + 64位 Windows PowerShell 5.1 (STA) + Python 3.12+ + 已授权本机 SolidWorks 与 GB 模板"
+
+capabilities:
+  # --- SolidCraft 参数化内核能力 ---
+  - id: solidcraft-parametric-part-smoke-cycle
+    engine: solidcraft
+    title: "双孔板参数化建模（batch+rollback）、set_parameter 改参、STEP 导出、PNG 渲染与双重重开复核"
+    entries: ["scripts/smoke-test.mjs", "examples/two-hole-plate/commands.json"]
+    status: PASS
+    requires: [local_scripts, solidcraft_cli]
+    evidence:
+      - "examples/two-hole-plate/plate-08.sc"
+      - "examples/two-hole-plate/plate-08.step"
+      - "examples/two-hole-plate/plate-08.png"
+      - "examples/two-hole-plate/verification-sample.json"
+    limitations:
+      - "仅代表 SolidCraft v0.44.1 headless 模式下基准零件的实机闭环证据"
+      - "切换系统、SolidCraft 版本或桌面模式时应先重跑 smoke-test.mjs"
+
+  - id: solidcraft-step-cylinder-geometric-matching
+    engine: solidcraft
+    title: "跨 STEP 重编号的圆柱孔几何属性匹配（按 origin/axis/radius/extent，不按面名）"
+    entries: ["scripts/cad-utils.mjs"]
+    status: PASS
+    requires: [local_scripts]
+    evidence:
+      - "examples/two-hole-plate/verification-sample.json"
+      - "references/workflow.md"
+    limitations:
+      - "针对圆柱孔通孔与柱面拓扑；复杂自由曲面须额外人工或专门特征测量"
+
+  - id: solidcraft-arbitrary-part-reopen
+    engine: solidcraft
+    title: "任意 .sc / .step 交付件新会话重开复核、输入 SHA-256 防篡改锁定与期望规格校验"
+    entries: ["scripts/verify-part.mjs", "scripts/mcp-client.mjs"]
+    status: SIMULATION_PASS
+    requires: [local_scripts, solidcraft_cli]
+    evidence:
+      - "scripts/verify-part.mjs"
+      - "scripts/mcp-client.mjs"
+    limitations:
+      - "已完成语法、CLI 守卫、SHA-256 锁定及 v0.44.1 样本载荷桩测试；通用用户零件需在本机 solidcraft-cli 实跑"
+
+  - id: multi-format-container-and-png-verification
+    engine: dual
+    title: "零依赖 PNG 像素解码（防空白/全黑假图）及 STEP/PDF/DWG/DXF/STL/OLE2 容器签名校验"
+    entries: ["scripts/cad-utils.mjs", "scripts/verify-part.mjs"]
+    status: PASS
+    requires: [local_scripts]
+    evidence:
+      - "examples/two-hole-plate/plate-08.png"
+      - "examples/two-hole-plate/plate-08.step"
+    limitations:
+      - "签名与像素验真不能替代工程图纸内容审校或 3D 构图人工目检；DWG/DXF 编辑兼容性仍需目标 CAD 打开复核"
+
+  - id: stl-mesh-export-boundary
+    engine: solidcraft
+    title: "STL / 3MF 三角网格导出边界控制与流形核验"
+    entries: ["SKILL.md", "scripts/cad-utils.mjs"]
+    status: SIMULATION_PASS
+    requires: [local_scripts, solidcraft_cli]
+    limitations:
+      - "必须先通过原生模型尺寸与拓扑验收；网格格式不保留参数历史与精确解析圆柱面"
+
+  # --- 双后端共用工具链与安全运维 ---
+  - id: dual-engine-preflight-and-cross-host-install
+    engine: dual
+    title: "只读双后端预检（Node/SolidCraft CLI + Windows SolidWorks 注册表/PID/GB模板）与防覆盖跨端安装"
+    entries: ["scripts/preflight.mjs", "scripts/install.mjs"]
+    status: PASS
+    requires: [local_scripts]
+    evidence:
+      - "README.md"
+      - "references/workflow.md"
+      - "references/solidworks-com.md"
+    limitations:
+      - "install.mjs 支持 claude/codex/cursor/codebuddy/workbuddy/qwenworkcn/agents，绝不改写宿主 MCP 配置"
+      - "SolidWorks 注册表与模板探测仅在 Windows 本机有效，只做只读检查，不主动启动或关闭桌面软件"
+
+  - id: job-isolation-fingerprint-and-fault-checkpoint
+    engine: dual
+    title: "job_id 规格指纹锁定、references/ 依赖哈希暂存及宿主故障 partial 检查点封存"
+    entries: ["scripts/job-checkpoint.mjs"]
+    status: SIMULATION_PASS
+    requires: [local_scripts]
+    evidence:
+      - "scripts/job-checkpoint.mjs"
+      - "references/solidworks-com.md"
+    limitations:
+      - "已在临时隔离沙盒通过单元测试；连接真实 SolidWorks COM 宿主发生断连时仍需按步骤确认空白 PID 后恢复"
+
+  # --- Windows SolidWorks COM 工程能力边界 ---
+  - id: solidworks-2014-com-parts-assemblies-gb-drawings
+    engine: solidworks_com
+    title: "SolidWorks 2014 SP0 (COM 22.0.0) 原生零件、多件配合装配、爆炸图、静态干涉与 A2/A3/A4 GB 工程图工作流规范"
+    entries: ["SKILL.md", "references/solidworks-com.md", "scripts/preflight.mjs"]
+    status: NOT_VERIFIED
+    requires: [local_scripts, solidworks_com_host]
+    limitations:
+      - "本技能包内提供纯 Node.js 双引擎预检、容器签名核验与检查点工具，未直接内置受版权/环境绑定的第三方 C# STA COM 执行体"
+      - "SolidWorks 2014 已知存在 sldapiu.dll 访问违规 (0xc0000005) 风险；任何 SolidWorks COM 输出均须通过保存关闭只读重开检查"
+      - "折合态静态干涉、粗筛 AABB 与保留自由度必须分开报告"
+
+  - id: solidworks-2026-compat-and-explode-route-line
+    engine: solidworks_com
+    title: "SolidWorks 2026 容器兼容规则（COM 34+ 原生重开替代 OLE 头检查）与爆炸路径线（G06 route-line）"
+    entries: ["references/solidworks-com.md", "scripts/cad-utils.mjs"]
+    status: EXPERIMENTAL
+    requires: [local_scripts, solidworks_com_host]
+    limitations:
+      - "爆炸路径线在历史实测中保存重开后存在丢失风险，固定列为 EXPERIMENTAL，不计入工程验收必过项"
+      - "SolidWorks 2024 / 2026 真机现场环境须先执行空白 PID 重开烟雾校验"
+
+  - id: autocad-2d-dxf-and-pdf-batch
+    engine: autocad_headless
+    title: "AutoCAD Headless (accoreconsole.exe) 2D 节点/楼梯/机械剖视工程图生成、2007 DWG/2000 DXF/矢量 PDF 导出与 ssget 重开计数验收"
+    entries: ["references/autocad-2d-dxf.md", "scripts/preflight.mjs", "scripts/cad-utils.mjs"]
+    status: PASS
+    requires: [local_scripts]
+    limitations:
+      - "已在 Windows 本机 AutoCAD 2025 accoreconsole.exe 完成建筑详图、机械 A3 1:2 剖视图与中文 DXF/PDF 多轮实机导出与重开 ssget 实体计数验证"
+      - "跨主机需存在已安装的 AutoCAD accoreconsole.exe；图面排版、标注避让与内交线闭合仍须配合视觉/PDF 目检"
+
+  - id: aama-r12-garment-cad-arc-exchange
+    engine: autocad_headless
+    title: "服装 CAD (AAMA R12) 裁片拆解、密节点圆弧 convex/bulge 拟合降点与双版本（多段线弧/原生 ARC+LINE）转换"
+    entries: ["references/autocad-2d-dxf.md", "scripts/cad-utils.mjs"]
+    status: SIMULATION_PASS
+    requires: [local_scripts]
+    limitations:
+      - "已在 AutoCAD 2025 中验证 AAMA R12 块封装、7 点圆弧拟合精度（≤1.2mm）与零乱码渲染，并与外部富怡实机黑点问题对照调优"
+      - "不同年份的第三方服装 CAD（如富怡 V8/V9/V10）对 bulge 与图层映射的最终导入表现仍须由目标客户端实机确认"
+
+  - id: out-of-scope-cad-workflows
+    engine: none
+    title: "连续扫掠三维实体碰撞分析、动态运动仿真、PCB 布线、一般工艺/制造公差签章与复杂自由曲面自动化"
+    entries: []
+    status: NOT_SUPPORTED
+    requires: []
+    limitations:
+      - "遇到此类需求必须直接停机或明确边界，严禁拿 AABB 包围盒或通用模型替代严谨的运动仿真与工艺签章"

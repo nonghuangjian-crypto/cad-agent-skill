@@ -1,0 +1,422 @@
+{
+  "sample": {
+    "length": 60,
+    "width": 40,
+    "holeDiameter": 8,
+    "holePitch": 36,
+    "thickness": 6
+  },
+  "revision": {
+    "length": 60,
+    "width": 40,
+    "holeDiameter": 8,
+    "holePitch": 36,
+    "thickness": 8
+  },
+  "units": "mm",
+  "source": "Bundled synthetic verification sample",
+  "tolerances": {
+    "dimensions_mm": 0.01,
+    "volume_relative": 0.002
+  },
+  "measurements": {
+    "initial": {
+      "expected": {
+        "bbox": {
+          "min": [
+            -30,
+            -20,
+            0
+          ],
+          "max": [
+            30,
+            20,
+            6
+          ]
+        },
+        "volume_mm3": 13796.814210510758,
+        "hole_centers_x_mm": [
+          -18,
+          18
+        ],
+        "hole_diameter_mm": 8
+      },
+      "measured": {
+        "bbox": {
+          "max": [
+            30,
+            20,
+            6.000000000000001
+          ],
+          "min": [
+            -30,
+            -20,
+            0
+          ]
+        },
+        "closed": true,
+        "faces": 8,
+        "name": "Drilled plate",
+        "volume_mm3": 13796.814210510758
+      },
+      "cylinders": [
+        {
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "extent": [
+            0,
+            6
+          ],
+          "names": [
+            "F4:side:c1"
+          ],
+          "origin": [
+            -17.999999999999996,
+            1.7763568394002489e-15,
+            0
+          ],
+          "radius": 3.9999999999999956
+        },
+        {
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "extent": [
+            0,
+            6
+          ],
+          "names": [
+            "F4:side:c2"
+          ],
+          "origin": [
+            18,
+            0,
+            0
+          ],
+          "radius": 3.9999999999999996
+        }
+      ]
+    },
+    "revised": {
+      "expected": {
+        "bbox": {
+          "min": [
+            -30,
+            -20,
+            0
+          ],
+          "max": [
+            30,
+            20,
+            8
+          ]
+        },
+        "volume_mm3": 18395.752280681012,
+        "hole_centers_x_mm": [
+          -18,
+          18
+        ],
+        "hole_diameter_mm": 8
+      },
+      "measured": {
+        "bbox": {
+          "max": [
+            30,
+            20,
+            8
+          ],
+          "min": [
+            -30,
+            -20,
+            0
+          ]
+        },
+        "closed": true,
+        "faces": 8,
+        "name": "Drilled plate",
+        "volume_mm3": 18395.752280681016
+      },
+      "cylinders": [
+        {
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "extent": [
+            0,
+            8
+          ],
+          "names": [
+            "F4:side:c1"
+          ],
+          "origin": [
+            -17.999999999999996,
+            1.7763568394002489e-15,
+            0
+          ],
+          "radius": 3.9999999999999956
+        },
+        {
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "extent": [
+            0,
+            8
+          ],
+          "names": [
+            "F4:side:c2"
+          ],
+          "origin": [
+            18,
+            0,
+            0
+          ],
+          "radius": 3.9999999999999996
+        }
+      ]
+    },
+    "reopened_native": {
+      "expected": {
+        "bbox": {
+          "min": [
+            -30,
+            -20,
+            0
+          ],
+          "max": [
+            30,
+            20,
+            8
+          ]
+        },
+        "volume_mm3": 18395.752280681012,
+        "hole_centers_x_mm": [
+          -18,
+          18
+        ],
+        "hole_diameter_mm": 8
+      },
+      "measured": {
+        "bbox": {
+          "max": [
+            30,
+            20,
+            8
+          ],
+          "min": [
+            -30,
+            -20,
+            0
+          ]
+        },
+        "closed": true,
+        "faces": 8,
+        "name": "Drilled plate",
+        "volume_mm3": 18395.752280681016
+      },
+      "cylinders": [
+        {
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "extent": [
+            0,
+            8
+          ],
+          "names": [
+            "F4:side:c1"
+          ],
+          "origin": [
+            -17.999999999999996,
+            1.7763568394002489e-15,
+            0
+          ],
+          "radius": 3.9999999999999956
+        },
+        {
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "extent": [
+            0,
+            8
+          ],
+          "names": [
+            "F4:side:c2"
+          ],
+          "origin": [
+            18,
+            0,
+            0
+          ],
+          "radius": 3.9999999999999996
+        }
+      ]
+    },
+    "reopened_step": {
+      "expected": {
+        "bbox": {
+          "min": [
+            -30,
+            -20,
+            0
+          ],
+          "max": [
+            30,
+            20,
+            8
+          ]
+        },
+        "volume_mm3": 18395.752280681012,
+        "hole_centers_x_mm": [
+          -18,
+          18
+        ],
+        "hole_diameter_mm": 8
+      },
+      "measured": {
+        "bbox": {
+          "max": [
+            30,
+            20,
+            8
+          ],
+          "min": [
+            -30,
+            -20,
+            0
+          ]
+        },
+        "closed": true,
+        "faces": 8,
+        "name": "Drilled plate",
+        "volume_mm3": 18395.752280681016
+      },
+      "cylinders": [
+        {
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "extent": [
+            0,
+            8
+          ],
+          "names": [
+            "F3:face:6"
+          ],
+          "origin": [
+            -17.999999999999996,
+            1.776356839400251e-15,
+            0
+          ],
+          "radius": 3.9999999999999964
+        },
+        {
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "extent": [
+            0,
+            8
+          ],
+          "names": [
+            "F3:face:7"
+          ],
+          "origin": [
+            18,
+            0,
+            0
+          ],
+          "radius": 3.9999999999999987
+        }
+      ]
+    }
+  },
+  "elapsed_ms": {
+    "build": 336.2,
+    "edit_and_rebuild": 53.3,
+    "export_step": 10.9,
+    "render_preview": 20.7,
+    "native_reopen_and_measure": 169,
+    "step_reopen_and_measure": 160.2,
+    "total": 3435.4
+  },
+  "engine": {
+    "commit": "e151d5ea6866fb055e011379153fb1cae0566f22",
+    "mode": "headless",
+    "version": "0.44.1"
+  },
+  "engine_build_ms": 284.228,
+  "parameter_change": {
+    "display_value": 8,
+    "errors": [],
+    "expression": "8 mm",
+    "name": "plate_thickness",
+    "recomputed": 2,
+    "restored": 1,
+    "value": 8
+  },
+  "preview": "PASS",
+  "reopened_history": [
+    {
+      "id": 1,
+      "name": "Plate outline",
+      "type": "Sketch"
+    },
+    {
+      "id": 2,
+      "name": "Extrude1",
+      "type": "ExtrudeFeature"
+    },
+    {
+      "id": 3,
+      "name": "Through holes",
+      "type": "Sketch"
+    },
+    {
+      "id": 4,
+      "name": "Extrude2",
+      "type": "ExtrudeFeature"
+    }
+  ],
+  "files": {
+    "initial": {
+      "bytes": 16381,
+      "sha256": "01b1dd9a480cc73b0dd9fa425e51c23d4296661d0e725975e9990be1ef7e0b97"
+    },
+    "revised": {
+      "bytes": 16439,
+      "sha256": "b38f01e8b6ee93d636356aa84cb9089f20f4c881f65470854f3bf41841feb6a4"
+    },
+    "step": {
+      "bytes": 16020,
+      "sha256": "64c0e9af72c32dc0dd3ea201cd085561ea17319a197f8337a664722598f77394"
+    },
+    "preview": {
+      "bytes": 50142,
+      "sha256": "7869514e3ba34d0bdd0c861337ed22f6fc0ec3629b25408e9f2cc6e134b2d876"
+    },
+    "recipe": {
+      "bytes": 2059,
+      "sha256": "10444901578ecf53df9eb92c2772d35c75cd3b618bbd389ab1ba0c9dbd69ff31"
+    }
+  },
+  "status": "PASS"
+}
